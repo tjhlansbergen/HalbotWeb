@@ -52,7 +52,7 @@ builder.Services.AddSingleton<ActivityCache>();
 builder.Services.AddScoped<ActivityFetcher>();
 builder.Services.AddSingleton<WorkoutQueries>();
 builder.Services.AddSingleton<WorkoutCache>();
-
+builder.Services.AddSingleton<PlanQueries>();
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDbLogger();
@@ -68,6 +68,7 @@ app.MapActivityEndpoints();
 app.MapLoginEndpoints();
 app.MapLogEndpoints();
 app.MapWorkoutEndpoints();
+app.MapPlanEndpoints();
 
 app.MapFallbackToFile("index.html");
 

@@ -14,8 +14,8 @@ public class PlanQueries
         using var conn = _factory.CreateConnection();
 
         const string sql = """
-            INSERT INTO PlanRecords (DateTime, SerializedData)
-            VALUES (@DateTime, @SerializedData)
+            INSERT INTO PlanRecords (SerializedData)
+            VALUES (@SerializedData)
         """;
 
         await conn.ExecuteAsync(sql, record);
@@ -26,7 +26,7 @@ public class PlanQueries
         using var conn = _factory.CreateConnection();
 
         const string sql = """
-            SELECT Id, DateTime, SerializedData
+            SELECT Id, SerializedData
             FROM PlanRecords
         """;
 
@@ -51,8 +51,7 @@ public class PlanQueries
 
         const string sql = """
             UPDATE PlanRecords
-            SET DateTime = @DateTime,
-                SerializedData = @SerializedData
+            SET SerializedData = @SerializedData
             WHERE Id = @Id
         """;
 
