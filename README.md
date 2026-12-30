@@ -27,6 +27,34 @@ npm run dev
 3. Open the Vite URL (default `http://localhost:5173`).
 	API requests are proxied to the backend and use cookie auth.
 
+
+## Testing the API locally
+Endpoints are at: http://localhost:5100/api and require bearer auth. A token can be obtained by posting valid credentials to /api/login:
+
+```
+POST http://localhost:5100/api/login
+Accept: application/json
+Content-Type: application/json
+
+{
+    "username":"",
+    "password":""
+}
+```
+
+Afterwards call endpoints using the token, for instance:
+
+```
+GET {{HalbotWeb_HostAddress}}/api/activities/
+Accept: application/json
+Authorization: Bearer <<TOKEN>>
+```
+
+## Testing the MCP endpoint
+Runs at: http://localhost:5100/mcp/plan and requires bearer auth as per above.
+The delete tool removes all plan entries on the specified calendar date; the REST API deletes by record ID.
+
+
 ## Build frontend for backend hosting
 
 ```bash

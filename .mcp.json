@@ -1,0 +1,11 @@
+{
+	"mcpServers": {
+		"Halbot-Plan": {
+			"url": "http://localhost:5100/mcp/plan",
+			"type": "http",
+			"headers": {
+				"Authorization": "Bearer "
+			}
+		}
+	}
+}

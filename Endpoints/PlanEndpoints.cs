@@ -26,21 +26,14 @@ public static class PlanEndpoints
 
     private static async Task<IResult> GetAllEntries(PlanQueries plans)
     {
-        var dbresult = await plans.GetAllAsync();
-        var entries = dbresult.Select(plan => plan.SerializedData != null ? JsonSerializer.Deserialize<PlanEntry>(plan.SerializedData) : new PlanEntry());
-        return Results.Ok(entries);
+        return Results.Ok(await GetPlanEntries(plans));
     }
 
     private static async Task<IResult> PostPlanEntry(PlanQueries queries, PlanEntry entry, ILogger logger)
     {
         try
         {
-            var record = new PlanRecord
-            {
-                SerializedData = JsonSerializer.Serialize(entry)
-            };
-
-            await queries.InsertAsync(record);
+            var record = await AddPlanEntry(queries, entry);
 
             if (logger.IsEnabled(LogLevel.Information))
             {
@@ -60,7 +53,7 @@ public static class PlanEndpoints
     {
         try
         {
-            var deletedCount = await queries.DeleteAsync(id);
+            var deletedCount = await DeletePlanEntry(queries, id);
 
             if (deletedCount == 0)
             {
@@ -80,4 +73,25 @@ public static class PlanEndpoints
             return Results.Problem($"Error deleting plan record with ID {id}: {ex.Message}");
         }
     }
+
+    internal static async Task<IEnumerable<PlanEntry?>> GetPlanEntries(PlanQueries queries)
+    {
+        var records = await queries.GetAllAsync();
+        return records.Select(DeserializePlanEntry);
+    }
+
+    internal static PlanEntry? DeserializePlanEntry(PlanRecord record) =>
+        record.SerializedData != null ? JsonSerializer.Deserialize<PlanEntry>(record.SerializedData) : new PlanEntry();
+
+    internal static async Task<PlanRecord> AddPlanEntry(PlanQueries queries, PlanEntry entry)
+    {
+        var record = new PlanRecord
+        {
+            SerializedData = JsonSerializer.Serialize(entry)
+        };
+        await queries.InsertAsync(record);
+        return record;
+    }
+
+    internal static Task<int> DeletePlanEntry(PlanQueries queries, long id) => queries.DeleteAsync(id);
 }

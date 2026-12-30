@@ -53,6 +53,11 @@ builder.Services.AddScoped<ActivityFetcher>();
 builder.Services.AddSingleton<WorkoutQueries>();
 builder.Services.AddSingleton<WorkoutCache>();
 builder.Services.AddSingleton<PlanQueries>();
+
+builder.Services.AddMcpServer()
+    .WithHttpTransport()
+    .WithTools<PlanTools>();
+
 builder.Logging.ClearProviders();
 builder.Logging.AddConsole();
 builder.Logging.AddDbLogger();
@@ -69,6 +74,8 @@ app.MapLoginEndpoints();
 app.MapLogEndpoints();
 app.MapWorkoutEndpoints();
 app.MapPlanEndpoints();
+
+app.MapMcp("/mcp/plan").RequireAuthorization();
 
 app.MapFallbackToFile("index.html");
 
