@@ -58,6 +58,7 @@ nunit-*.xml
 *.db
 *.db-shm
 *.db-wal
+*.db.bak
 node_modules/
 appsettings.Development.json
 
