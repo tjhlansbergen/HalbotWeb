@@ -8,6 +8,7 @@
   import Eddington from "./insights/Eddington.svelte";
   import Races     from "./insights/Races.svelte";
   import Map       from "./insights/Map.svelte";
+  import Plan      from "./insights/Plan.svelte";
 
   const INSIGHTS_TAB_KEY = "halbot-insights-active-index";
   const DEFAULT_SUBPAGE_TITLE = "Weeks";
@@ -24,6 +25,7 @@
     { title: "Races",     component: Races     },
     { title: "Eddington", component: Eddington },
     { title: "Map",       component: Map       },
+    { title: "Plan",      component: Plan      },
   ] as const;
 
   const defaultIndex = Math.max(0, subPages.findIndex((page) => page.title === DEFAULT_SUBPAGE_TITLE));

@@ -3,7 +3,9 @@ Fitness activity tracker revisited
 
 # Todo
 - Fix database column name(s)
-- Make heartrate editable & make reporting
+- Make heartrate editable
+- Activities in MCP?
+- Relate plan to activities?
 
 # Palatte
 {"Charcoal Blue":"264653","Verdigris":"2a9d8f","Tuscan Sun":"e9c46a","Sandy Brown":"f4a261","Burnt Peach":"e76f51"}
