@@ -1,7 +1,14 @@
 {
 	"mcpServers": {
-		"Halbot-Plan": {
+		"Halbot-Plan-Test": {
 			"url": "http://localhost:5100/mcp/plan",
+			"type": "http",
+			"headers": {
+				"Authorization": "Bearer "
+			}
+		},
+		"Halbot-Plan": {
+			"url": "https://halbotweb.azurewebsites.net/mcp/plan",
 			"type": "http",
 			"headers": {
 				"Authorization": "Bearer "
